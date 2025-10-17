@@ -1,19 +1,59 @@
 import * as React from "react";
-import { View, Text, ScrollView,StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  Image,
+  useColorScheme,
+  useWindowDimensions
+} from "react-native";
+
+import { useDeviceOrientation , useClipboard} from "@react-native-community/hooks";
 
 export default function WelcomeScreen() {
+  const colorScheme = useColorScheme();
+  const window = useWindowDimensions();
+  const orientation = useDeviceOrientation();
+  // const [data, setData] = useClipboard();
+  console.log('is orientation portrait: ', orientation.portrait) 
+console.log('is orientation landscape: ', orientation.landscape) 
   return (
-    <ScrollView style={styles.container}>
-      <Text
-        style={styles.welcomeText}>
-        Welcome to Little Lemon
-      </Text>
-      <Text
-        style={styles.descriptionText}>
+    <ScrollView
+      style={[
+        styles.container,
+        colorScheme === "light"
+          ? { backgroundColor: "#333333" }
+          : { backgroundColor: "green" },
+      ]}
+    >
+      <View style={styles.headerSection}>
+        <Image
+          resizeMode="contain"
+          style={styles.logo}
+          source={require("../../img/logo_lemon.png")}
+          accessible={true}
+          accessibilityLabel={"Little Lemon Logo"}
+        />
+
+        <Text style={styles.welcomeText}>Welcome to Little Lemon</Text>
+      </View>
+
+      <Text style={[styles.descriptionText,
+        colorScheme === "light"
+          ? { color: "#c7d252ff" }
+          : { color: "#EDEFEE" }
+      ]}>
         Little Lemon is a charming neighborhood bistro that serves simple food
         and classic cocktails in a lively but casual environment. We would love
         to hear more about your experience with us!
       </Text>
+      <View style={styles.dimensionSection}>
+        <Text style={styles.regular}>Window Dimension:</Text>
+        <Text>Height:{window.height}</Text>
+        <Text>Width:{window.width}</Text>
+        <Text>Font Scale: {window.fontScale}</Text>
+      </View>
     </ScrollView>
   );
 }
@@ -22,33 +62,31 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   welcomeText: {
-    padding: 40,
+    padding: 20,
     fontSize: 36,
-    color: '#EDEFEE',
-    textAlign: 'center',
+    color: "#EDEFEE",
+    textAlign: "center",
   },
   descriptionText: {
     fontSize: 24,
     padding: 20,
     marginVertical: 8,
-    color: '#EDEFEE',
-    textAlign: 'center',
+    color: "#EDEFEE",
+    textAlign: "center",
   },
+  headerSection: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 70,
+  },
+  logo: { width: 100, height: 100, borderRadius: 20 },
+  dimensionSection: {
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    paddingHorizontal: 60,
+    backgroundColor: 'white',
+    width: '80%',
+  }
 });
-
-// import *  as React from 'react';
-// import { View, Text } from 'react-native';
-
-// export default function WelcomeScreen() {
-//   return (
-//     <View style = {{flex: 0.5 , alignItems: 'center', justifyContent: 'center', paddingTop: 40, backgroundColor: '',paddingHorizontal: 20}}>
-//       <Text style = {{fontSize: 30 , color: 'white', textAlign: 'center'}}>Welcome to the {"\n"}<Text style = {{fontWeight: "bold"}}>Little Lemon</Text> </Text>
-//       <View style = {{paddingTop: 20}}>
-//         <Text style = {{fontSize: 20 , color: 'white', textAlign: 'center'}}>
-//             The Little Lemon app already has a header and footer component, and now you have been asked to create a Welcome screen for the app. This screen will contain a welcome message as demonstrated below:
-//         </Text>
-//       </View>
-
-//     </View>
-//   );
-// }

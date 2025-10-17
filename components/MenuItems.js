@@ -8,6 +8,7 @@ import {
   SectionList,
   TextInput,
   Pressable,
+  Image,
 } from "react-native";
 
 const green = "#495E57";
@@ -98,7 +99,7 @@ const MenuItems = () => {
   const [message, onChangeMessage] = useState("");
 
   return (
-    <View style={menuStyles.container}>
+    <View style={styles.container}>
       {/* <ScrollView
         indicatorStyle={"white"}
         horizontal={false}
@@ -112,24 +113,42 @@ const MenuItems = () => {
         ItemSeparatorComponent={Separator}
         ListHeaderComponent={Header}
         ListFooterComponent={Footer}
-      /> */}
-      <Pressable  style={menuStyles.button}
-        onPress={() => setShowMenu(prevState => !prevState)}>
 
-        <Text style={menuStyles.buttonText}> 
+      /> */}
+      <Image
+        resizeMode="contain"
+        style={styles.logo}
+        source={require("../img/lemon.png")}
+        accessible={true}
+        accessibilityLabel={"Little Lemon"}
+      />
+     
+      <Pressable
+        style={menuStyles.button}
+        onPress={() => setShowMenu((prevState) => !prevState)}
+      >
+        <Text style={menuStyles.buttonText}>
           {showMenu ? "Hide Menu" : "View Menu"}
         </Text>
-
+          
       </Pressable>
-
-      { showMenu && (<SectionList
-        sections={menuItemsToDisplay}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => item + index}
-        renderSectionHeader={renderSectionHeader}
-        ListFooterComponent={Footer}
-        ItemSeparatorComponent={Separator}
-      /> )}
+ {showMenu && <Image
+        resizeMode="stretch"
+        style={styles.image}
+        source={require("../img/food2.png")}
+        accessible={true}
+        accessibilityLabel={"Little Lemon"}
+      />}
+      {showMenu && (
+        <SectionList
+          sections={menuItemsToDisplay}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => item + index}
+          renderSectionHeader={renderSectionHeader}
+          ListFooterComponent={Footer}
+          ItemSeparatorComponent={Separator}
+        />
+      )}
       {/* <ScrollView style={styles.container}>
         <TextInput
           style={styles.input}
@@ -158,6 +177,20 @@ export default MenuItems;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    padding: 24,
+  },
+  logo: {
+    height: 100,
+    width: 300,
+    resizeMode: "contain",
+  },
+  image: {
+    width: 350,
+    height: 250,
+    borderRadius: 10,
+    borderWidth: 2,
+    marginVertical: 10 ,
+    borderColor: "green",
   },
   input: {
     height: 40,
@@ -240,27 +273,27 @@ const menuStyles = StyleSheet.create({
     fontSize: 16,
     backgroundColor: "#F4CE14",
   },
-   button: {
+  button: {
     fontSize: 22,
     padding: 10,
     marginVertical: 8,
     margin: 40,
-    backgroundColor: '#EDEFEE',
-    borderColor: '#EDEFEE',
+    backgroundColor: "#EDEFEE",
+    borderColor: "#EDEFEE",
     borderWidth: 2,
-    borderRadius: 12
+    borderRadius: 12,
   },
   buttonText: {
-    color: '#333333',
-    textAlign: 'center',
+    color: "#333333",
+    textAlign: "center",
     fontSize: 32,
   },
   infoSection: {
     fontSize: 24,
     padding: 20,
     marginVertical: 8,
-    color: '#EDEFEE',
-    textAlign: 'center',
-    backgroundColor: '#495E57',
-  }
+    color: "#EDEFEE",
+    textAlign: "center",
+    backgroundColor: "#495E57",
+  },
 });

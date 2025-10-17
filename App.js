@@ -7,16 +7,16 @@ import WelcomeScreen from "./src/screens/WelcomeScreen";
 import MenuItems from "./components/MenuItems";
 import MenuScreen from "./src/screens/MenuScreen";
 import FeedbackForm from "./components/FeedbackForm";
-import LoginScreen  from "./src/screens/LoginScreen";
+import LoginScreen from "./src/screens/LoginScreen";
 export default function App() {
   return (
     <>
       <View style={styles.container}>
         <LittleLemonHeader />
-        {/* <WelcomeScreen /> */}
+        <WelcomeScreen />
         {/* <MenuItems /> */}
         {/* <MenuScreen /> */}
-        <LoginScreen />
+        {/* <LoginScreen /> */}
         {/* <FeedbackForm /> */}
       </View>
 
