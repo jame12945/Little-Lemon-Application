@@ -6,12 +6,13 @@ import {
   StyleSheet,
   Image,
   useColorScheme,
-  useWindowDimensions
+  useWindowDimensions,
+  Pressable,
 } from "react-native";
 
 import { useDeviceOrientation , useClipboard} from "@react-native-community/hooks";
 
-export default function WelcomeScreen() {
+export default function WelcomeScreen({navigation}) {
   const colorScheme = useColorScheme();
   const window = useWindowDimensions();
   const orientation = useDeviceOrientation();
@@ -48,12 +49,16 @@ console.log('is orientation landscape: ', orientation.landscape)
         and classic cocktails in a lively but casual environment. We would love
         to hear more about your experience with us!
       </Text>
-      <View style={styles.dimensionSection}>
+      <Pressable onPress={() => navigation.navigate('Menu')} >
+        <Text style={styles.buttonText}>View Menu</Text>
+      </Pressable>
+
+      {/* <View style={styles.dimensionSection}>
         <Text style={styles.regular}>Window Dimension:</Text>
         <Text>Height:{window.height}</Text>
         <Text>Width:{window.width}</Text>
         <Text>Font Scale: {window.fontScale}</Text>
-      </View>
+      </View> */}
     </ScrollView>
   );
 }
@@ -88,5 +93,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 60,
     backgroundColor: 'white',
     width: '80%',
+  },
+  buttonText:{
+    fontSize: 18,
+    backgroundColor: '#b2ec86ff',
+    borderRadius: 48,
+    marginVertical: 20,
+    flexDirection: 'row',
+    alignSelf: 'center',
+    padding: 10,
   }
 });

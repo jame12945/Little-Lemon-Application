@@ -10,7 +10,7 @@ import {
 } from "react-native";
 
 import React, { useState } from "react";
-export default function LoginScreen() {
+export default function LoginScreen({navigation}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loggedIn, setloggedIn] = useState(false);
@@ -49,7 +49,8 @@ export default function LoginScreen() {
             <Pressable
               style={styles.button}
               onPress={() => {
-                setloggedIn(!loggedIn);
+                // setloggedIn(!loggedIn);
+                  navigation.navigate('Welcome');
               }}
             >
               <Text style={styles.buttonText}>Login</Text>
@@ -60,7 +61,8 @@ export default function LoginScreen() {
             <Pressable
               style={styles.button}
               onPress={() => {
-                setloggedIn(!loggedIn);
+               setloggedIn(!loggedIn);
+             
               }}
             >
               <Text style={styles.buttonText}>Back To Login</Text>
@@ -76,6 +78,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 20,
+     backgroundColor: "#373938ff",
   },
   headerText: {
     padding: 40,

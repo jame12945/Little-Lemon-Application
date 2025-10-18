@@ -1,4 +1,4 @@
-import { Text, View, StyleSheet, FlatList ,SectionList} from "react-native";
+import { Text, View, StyleSheet, FlatList ,SectionList,Pressable} from "react-native";
 import * as React from "react";
 
 const color1 = "#F4CE14";
@@ -84,7 +84,7 @@ const Item = ({ name, price }) => {
     </View>
   );
 };
-export default function MenuScreen() {
+export default function MenuScreen({navigation}) {
 //   const renderItem = ({ item }) => {
 //     return <Item name={item.name} price={item.price} />;
 //   };
@@ -105,6 +105,9 @@ const renderSectionHeader = ({section: {title}}) => {
         keyExtractor={(item, index) => item + index}
         renderSectionHeader={renderSectionHeader}
       />
+      <Pressable onPress={()=> navigation.goBack()}>
+        <Text style= {styles.buttonText}>Go Back</Text>
+      </Pressable>
     </View>
   );
 }
@@ -112,6 +115,7 @@ const renderSectionHeader = ({section: {title}}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#131b18ff",
   },
   innerContainer: {
     paddingHorizontal: 20,
@@ -127,7 +131,16 @@ const styles = StyleSheet.create({
   headerText: {
     fontSize: 30,
     color: 'black',
-    backgroundColor: color1,
+    backgroundColor: '#86c52fff',
     textAlign: 'center',
+  },
+    buttonText:{
+    fontSize: 18,
+    backgroundColor: '#b2ec86ff',
+    borderRadius: 48,
+    marginVertical: 20,
+    flexDirection: 'row',
+    alignSelf: 'center',
+    padding: 10,
   }
 });
